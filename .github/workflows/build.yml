@@ -1,0 +1,32 @@
+name: Build APK
+on:
+  push:
+    branches: [ v3-opensdk ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kiểm tra code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Cài Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Cấp quyền chạy script
+        run: chmod +x ./gradlew
+
+      - name: Build APK
+        run: ./gradlew :app_pojavlauncher:assembleRelease
+
+      - name: Tải APK ra
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyperLauncher-APK
+          path: app_pojavlauncher/build/outputs/apk/release/*.apk
+
