@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    branches: [ v3-opensdk ]
+    branches: [ v3-openjdk ]
 
 jobs:
   build:
